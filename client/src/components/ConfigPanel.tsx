@@ -7,9 +7,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import Brackets from './ui/brackets';
 import { Settings } from 'lucide-react';
 
 export default function ConfigPanel() {
@@ -24,39 +23,53 @@ export default function ConfigPanel() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="ghost" size="icon" data-testid="button-config">
+        <button 
+          className="relative border border-gray-700 bg-black/40 p-2 hover:bg-white/10 transition-colors"
+          data-testid="button-config"
+        >
+          <Brackets />
           <Settings className="h-5 w-5" />
-        </Button>
+        </button>
       </DialogTrigger>
-      <DialogContent>
+      <DialogContent className="bg-black/95 border-gray-700 text-white backdrop-blur-sm">
         <DialogHeader>
-          <DialogTitle>Configuration</DialogTitle>
-          <DialogDescription>
+          <DialogTitle className="text-white uppercase tracking-wide">Configuration</DialogTitle>
+          <DialogDescription className="text-gray-400 text-xs">
             Configure the orchestrator backend URL for attack execution
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label htmlFor="orchestrator-url">Orchestrator Base URL</Label>
+            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-400">
+              Orchestrator Base URL
+            </label>
             <Input
-              id="orchestrator-url"
               value={orchestratorUrl}
               onChange={(e) => setOrchestratorUrl(e.target.value)}
               placeholder="http://localhost:3000"
-              className="font-mono text-sm"
+              className="font-mono text-sm bg-black/60 border-gray-700 text-gray-300"
               data-testid="input-orchestrator-url"
             />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-gray-500 font-mono">
               Base URL for POST /runs and GET /runs/:id endpoints
             </p>
           </div>
           <div className="flex justify-end gap-2">
-            <Button variant="outline" onClick={() => setOpen(false)}>
+            <button
+              onClick={() => setOpen(false)}
+              className="relative border border-gray-700 bg-black/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-gray-300 hover:bg-white/5 transition-colors"
+            >
+              <Brackets />
               Cancel
-            </Button>
-            <Button onClick={handleSave} data-testid="button-save-config">
-              Save Configuration
-            </Button>
+            </button>
+            <button
+              onClick={handleSave}
+              className="relative border border-gray-700 bg-black/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white hover:bg-white/10 transition-colors"
+              data-testid="button-save-config"
+            >
+              <Brackets />
+              Save
+            </button>
           </div>
         </div>
       </DialogContent>

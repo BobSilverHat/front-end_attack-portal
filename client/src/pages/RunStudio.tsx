@@ -8,6 +8,7 @@ import PersonaCard from '@/components/PersonaCard';
 import RequestRunner from '@/components/RequestRunner';
 import ExecutionDisplay from '@/components/ExecutionDisplay';
 import ConfigPanel from '@/components/ConfigPanel';
+import Brackets from '@/components/ui/brackets';
 import { Shield, Activity } from 'lucide-react';
 
 export default function RunStudio() {
@@ -66,22 +67,25 @@ export default function RunStudio() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-black">
       {/* Header */}
-      <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
+      <header className="relative border-b border-gray-800 bg-black/60 backdrop-blur-sm">
+        <Brackets />
         <div className="flex h-16 items-center justify-between px-6">
           <div className="flex items-center gap-3">
-            <Shield className="h-6 w-6 text-cyber-blue" />
+            <div className="p-2 border border-gray-700 bg-black/40">
+              <Shield className="h-6 w-6 text-accent" />
+            </div>
             <div>
-              <h1 className="text-lg font-bold font-display">SALT SECURITY</h1>
-              <p className="text-xs text-muted-foreground">Red Team Attack Simulator</p>
+              <h1 className="text-base font-bold font-display uppercase tracking-wide text-white">SALT SECURITY</h1>
+              <p className="text-[10px] text-gray-400 uppercase tracking-[0.3em]">Red Team Attack Simulator</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-4">
             {isExecuting && (
-              <div className="flex items-center gap-2 text-sm text-cyber-blue">
+              <div className="flex items-center gap-2 text-xs text-accent uppercase tracking-[0.2em]">
                 <Activity className="h-4 w-4 animate-pulse" />
-                <span>Executing...</span>
+                <span>Executing</span>
               </div>
             )}
             <ConfigPanel />
@@ -90,110 +94,120 @@ export default function RunStudio() {
       </header>
 
       {/* Main Content */}
-      <main className="container mx-auto px-6 py-8 max-w-screen-2xl">
+      <main className="px-6 py-6 max-w-screen-2xl mx-auto">
         {/* Metrics */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <MetricCard 
             label="Total Attacks" 
             value="1,520" 
             trend="+10%"
-            color="blue"
             subtitle="Last 24h: +150"
+            icon={<Activity size={16} />}
           />
           <MetricCard 
             label="Blocked" 
             value="101" 
             trend="+8%"
-            color="red"
             subtitle="Last 24h: +8"
           />
           <MetricCard 
             label="Suspicious" 
             value="326" 
             trend="+17%"
-            color="amber"
             subtitle="Last 24h: +48"
           />
           <MetricCard 
             label="Security Score" 
             value="99%" 
             trend="+2%"
-            color="green"
           />
         </div>
 
         {/* Tabs */}
-        <Tabs defaultValue="attacks" className="space-y-6">
-          <TabsList className="grid w-full max-w-md grid-cols-2">
-            <TabsTrigger value="attacks" data-testid="tab-attacks">
-              Individual Attacks
-            </TabsTrigger>
-            <TabsTrigger value="personas" data-testid="tab-personas">
-              Attack Personas
-            </TabsTrigger>
-          </TabsList>
-
-          {/* Attacks Tab */}
-          <TabsContent value="attacks" className="space-y-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div>
-                <h2 className="text-xl font-semibold mb-4">Attack Library</h2>
-                <AttackSelector 
-                  attacks={attacks}
-                  selectedAttack={selectedAttack}
-                  onSelectAttack={setSelectedAttack}
-                />
-              </div>
-              <div className="space-y-6">
-                <div>
-                  <h2 className="text-xl font-semibold mb-4">Request Configuration</h2>
-                  <RequestRunner 
-                    attack={selectedAttack}
-                    onExecute={handleExecuteAttack}
-                  />
-                </div>
-                <div>
-                  <h2 className="text-xl font-semibold mb-4">Execution Results</h2>
-                  <ExecutionDisplay result={executionResult} />
-                </div>
-              </div>
+        <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
+          <Brackets />
+          <Tabs defaultValue="attacks" className="w-full">
+            <div className="border-b border-gray-800 bg-black/60 px-4">
+              <TabsList className="bg-transparent border-0 h-12">
+                <TabsTrigger 
+                  value="attacks" 
+                  className="text-xs uppercase tracking-[0.2em] data-[state=active]:text-accent data-[state=active]:border-b-2 data-[state=active]:border-accent rounded-none bg-transparent"
+                  data-testid="tab-attacks"
+                >
+                  Individual Attacks
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="personas" 
+                  className="text-xs uppercase tracking-[0.2em] data-[state=active]:text-accent data-[state=active]:border-b-2 data-[state=active]:border-accent rounded-none bg-transparent"
+                  data-testid="tab-personas"
+                >
+                  Attack Personas
+                </TabsTrigger>
+              </TabsList>
             </div>
-          </TabsContent>
 
-          {/* Personas Tab */}
-          <TabsContent value="personas" className="space-y-6">
-            <div>
-              <h2 className="text-xl font-semibold mb-4">Pre-Configured Attack Personas</h2>
-              <p className="text-sm text-muted-foreground mb-6">
-                Execute coordinated attack sequences simulating real-world threat actors
-              </p>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-                {personas.map((persona) => (
-                  <PersonaCard
-                    key={persona.id}
-                    persona={persona}
-                    onExecute={handleExecutePersona}
-                  />
-                ))}
-              </div>
-            </div>
-            {selectedAttack && (
+            {/* Attacks Tab */}
+            <TabsContent value="attacks" className="p-6 m-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                  <h2 className="text-xl font-semibold mb-4">Current Attack</h2>
-                  <RequestRunner 
-                    attack={selectedAttack}
-                    onExecute={handleExecuteAttack}
+                  <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Attack Library</p>
+                  <AttackSelector 
+                    attacks={attacks}
+                    selectedAttack={selectedAttack}
+                    onSelectAttack={setSelectedAttack}
                   />
                 </div>
-                <div>
-                  <h2 className="text-xl font-semibold mb-4">Execution Results</h2>
-                  <ExecutionDisplay result={executionResult} />
+                <div className="space-y-6">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Request Configuration</p>
+                    <RequestRunner 
+                      attack={selectedAttack}
+                      onExecute={handleExecuteAttack}
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Execution Results</p>
+                    <ExecutionDisplay result={executionResult} />
+                  </div>
                 </div>
               </div>
-            )}
-          </TabsContent>
-        </Tabs>
+            </TabsContent>
+
+            {/* Personas Tab */}
+            <TabsContent value="personas" className="p-6 m-0">
+              <div>
+                <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-2">Pre-Configured Attack Personas</p>
+                <p className="text-xs text-gray-500 mb-6 font-mono">
+                  Execute coordinated attack sequences simulating real-world threat actors
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+                  {personas.map((persona) => (
+                    <PersonaCard
+                      key={persona.id}
+                      persona={persona}
+                      onExecute={handleExecutePersona}
+                    />
+                  ))}
+                </div>
+              </div>
+              {selectedAttack && (
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6 border-t border-gray-800">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Current Attack</p>
+                    <RequestRunner 
+                      attack={selectedAttack}
+                      onExecute={handleExecuteAttack}
+                    />
+                  </div>
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Execution Results</p>
+                    <ExecutionDisplay result={executionResult} />
+                  </div>
+                </div>
+              )}
+            </TabsContent>
+          </Tabs>
+        </div>
       </main>
     </div>
   );

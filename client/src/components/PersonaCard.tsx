@@ -1,7 +1,5 @@
 import { Persona } from '@shared/attack-types';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import Brackets from './ui/brackets';
 import { Bot, UserCog, ShoppingCart, Skull, Database, Play } from 'lucide-react';
 
 const iconMap = {
@@ -21,33 +19,36 @@ export default function PersonaCard({ persona, onExecute }: PersonaCardProps) {
   const Icon = iconMap[persona.icon as keyof typeof iconMap] || Bot;
   
   return (
-    <Card className="hover-elevate h-full flex flex-col" style={{ borderLeftWidth: '4px', borderLeftColor: persona.color }}>
-      <CardHeader className="space-y-0 pb-4">
-        <div className="flex items-start justify-between gap-3 mb-3">
-          <div className="p-3 rounded-lg bg-card" style={{ color: persona.color }}>
-            <Icon className="h-6 w-6" />
-          </div>
-          <Badge variant="secondary">{persona.attacks.length} attacks</Badge>
+    <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm p-4 h-full flex flex-col" data-testid={`persona-${persona.id}`}>
+      <Brackets />
+      
+      <div className="flex items-start justify-between gap-3 mb-4">
+        <div className="p-2 border border-gray-700 bg-black/60" style={{ color: persona.color }}>
+          <Icon className="h-6 w-6" />
         </div>
-        <CardTitle className="text-lg">{persona.name}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex-1 space-y-3">
-        <p className="text-sm text-muted-foreground">{persona.description}</p>
-        <div className="space-y-1">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground font-medium">Pace</p>
-          <p className="text-xs font-mono">{persona.pace}</p>
-        </div>
-      </CardContent>
-      <CardFooter>
-        <Button 
-          className="w-full" 
-          onClick={() => onExecute(persona)}
-          data-testid={`execute-persona-${persona.id}`}
-        >
-          <Play className="h-4 w-4 mr-2" />
-          Execute Persona
-        </Button>
-      </CardFooter>
-    </Card>
+        <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400 bg-white/5 px-2 py-1 border border-gray-700">
+          {persona.attacks.length} attacks
+        </span>
+      </div>
+      
+      <h3 className="text-base font-bold text-white uppercase tracking-wide mb-2">{persona.name}</h3>
+      
+      <p className="text-xs text-gray-400 mb-4 flex-1">{persona.description}</p>
+      
+      <div className="space-y-2 mb-4">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Pace</p>
+        <p className="text-xs font-mono text-gray-300">{persona.pace}</p>
+      </div>
+      
+      <button 
+        className="relative w-full border border-gray-700 bg-black/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+        onClick={() => onExecute(persona)}
+        data-testid={`execute-persona-${persona.id}`}
+      >
+        <Brackets />
+        <Play className="h-3 w-3" />
+        <span>Execute Persona</span>
+      </button>
+    </div>
   );
 }

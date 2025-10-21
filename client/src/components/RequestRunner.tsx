@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { Attack } from '@shared/attack-types';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import Brackets from './ui/brackets';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import {
@@ -33,35 +31,39 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
 
   if (!attack) {
     return (
-      <Card>
-        <CardContent className="p-12 text-center">
-          <div className="text-muted-foreground">
-            <Settings className="h-12 w-12 mx-auto mb-4 opacity-50" />
-            <p className="text-sm">Select an attack or persona to configure and execute</p>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm p-12">
+        <Brackets />
+        <div className="text-center text-gray-400">
+          <Settings className="h-12 w-12 mx-auto mb-4 opacity-30" />
+          <p className="text-xs uppercase tracking-[0.2em]">Select an attack or persona to configure</p>
+        </div>
+      </div>
     );
   }
 
   return (
-    <Card>
-      <CardHeader className="space-y-0 pb-4">
-        <div className="flex items-center justify-between gap-4 flex-wrap">
-          <CardTitle className="text-lg">Request Configuration</CardTitle>
-          <Button onClick={handleExecute} data-testid="button-execute-attack">
-            <Play className="h-4 w-4 mr-2" />
-            Execute Attack
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
+      <Brackets />
+      <div className="border-b border-gray-800 px-4 py-3 bg-black/60 flex items-center justify-between">
+        <p className="text-xs uppercase tracking-[0.3em] text-gray-400">Request Configuration</p>
+        <button 
+          onClick={handleExecute}
+          className="relative border border-gray-700 bg-black/40 px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white hover:bg-white/10 transition-colors flex items-center gap-2"
+          data-testid="button-execute-attack"
+        >
+          <Brackets />
+          <Play className="h-3 w-3" />
+          <span>Execute</span>
+        </button>
+      </div>
+      
+      <div className="p-4 space-y-4">
         <div className="flex gap-2">
           <Select value={method} onValueChange={(value) => setMethod(value as typeof method)}>
-            <SelectTrigger className="w-32 font-mono" data-testid="select-method">
+            <SelectTrigger className="w-32 font-mono bg-black/60 border-gray-700" data-testid="select-method">
               <SelectValue />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-black/95 border-gray-700">
               <SelectItem value="GET">GET</SelectItem>
               <SelectItem value="POST">POST</SelectItem>
               <SelectItem value="PUT">PUT</SelectItem>
@@ -72,51 +74,69 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
           <Input 
             value={url} 
             onChange={(e) => setUrl(e.target.value)}
-            className="flex-1 font-mono text-sm"
+            className="flex-1 font-mono text-xs bg-black/60 border-gray-700 text-gray-300"
             placeholder="https://api.example.com/endpoint"
             data-testid="input-url"
           />
         </div>
 
         <Tabs defaultValue="headers" className="w-full">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="headers" data-testid="tab-headers">Headers</TabsTrigger>
-            <TabsTrigger value="body" data-testid="tab-body">Body</TabsTrigger>
-            <TabsTrigger value="auth" data-testid="tab-auth">Auth</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-3 bg-black/60 border border-gray-800">
+            <TabsTrigger 
+              value="headers" 
+              className="text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
+              data-testid="tab-headers"
+            >
+              Headers
+            </TabsTrigger>
+            <TabsTrigger 
+              value="body" 
+              className="text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
+              data-testid="tab-body"
+            >
+              Body
+            </TabsTrigger>
+            <TabsTrigger 
+              value="auth" 
+              className="text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
+              data-testid="tab-auth"
+            >
+              Auth
+            </TabsTrigger>
           </TabsList>
-          <TabsContent value="headers" className="space-y-3">
-            <Label>Request Headers (JSON)</Label>
+          <TabsContent value="headers" className="space-y-2 mt-3">
+            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Request Headers (JSON)</label>
             <Textarea 
               value={headers}
               onChange={(e) => setHeaders(e.target.value)}
-              className="font-mono text-xs min-h-[200px]"
+              className="font-mono text-xs min-h-[200px] bg-black/60 border-gray-700 text-gray-300"
               placeholder='{\n  "Content-Type": "application/json"\n}'
               data-testid="textarea-headers"
             />
           </TabsContent>
-          <TabsContent value="body" className="space-y-3">
-            <Label>Request Body (JSON)</Label>
+          <TabsContent value="body" className="space-y-2 mt-3">
+            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Request Body (JSON)</label>
             <Textarea 
               value={body}
               onChange={(e) => setBody(e.target.value)}
-              className="font-mono text-xs min-h-[200px]"
+              className="font-mono text-xs min-h-[200px] bg-black/60 border-gray-700 text-gray-300"
               placeholder='{\n  "key": "value"\n}'
               data-testid="textarea-body"
             />
           </TabsContent>
-          <TabsContent value="auth" className="space-y-3">
-            <Label>Authorization</Label>
+          <TabsContent value="auth" className="space-y-2 mt-3">
+            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Authorization</label>
             <Input 
               placeholder="Bearer token or API key"
-              className="font-mono text-sm"
+              className="font-mono text-xs bg-black/60 border-gray-700 text-gray-300"
               data-testid="input-auth"
             />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[11px] text-gray-500 font-mono">
               Auth required: {attack.authRequired ? 'Yes' : 'No'}
             </p>
           </TabsContent>
         </Tabs>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

@@ -1,6 +1,5 @@
 import { Attack } from '@shared/attack-types';
-import { Card } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import Brackets from './ui/brackets';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import {
   Accordion,
@@ -27,54 +26,58 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
   const categories = Array.from(new Set(attacks.map(a => a.category)));
   
   return (
-    <ScrollArea className="h-[600px]">
-      <Accordion type="multiple" defaultValue={categories} className="w-full">
-        {categories.map((category) => {
-          const categoryAttacks = attacks.filter(a => a.category === category);
-          
-          return (
-            <AccordionItem key={category} value={category}>
-              <AccordionTrigger className="text-sm font-semibold">
-                {category}
-                <Badge variant="secondary" className="ml-2">
-                  {categoryAttacks.length}
-                </Badge>
-              </AccordionTrigger>
-              <AccordionContent>
-                <div className="space-y-2">
-                  {categoryAttacks.map((attack) => (
-                    <Card
-                      key={attack.id}
-                      className={`p-4 cursor-pointer hover-elevate active-elevate-2 ${
-                        selectedAttack?.id === attack.id ? 'border-cyber-blue' : ''
-                      }`}
-                      onClick={() => onSelectAttack(attack)}
-                      data-testid={`attack-${attack.id}`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-center gap-2 mb-1">
-                            <Badge className={`${methodColors[attack.method]} text-white text-xs font-mono`}>
-                              {attack.method}
-                            </Badge>
-                            <h4 className="text-sm font-medium truncate">{attack.name}</h4>
+    <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
+      <Brackets />
+      <ScrollArea className="h-[600px] p-4">
+        <Accordion type="multiple" defaultValue={categories} className="w-full space-y-2">
+          {categories.map((category) => {
+            const categoryAttacks = attacks.filter(a => a.category === category);
+            
+            return (
+              <AccordionItem key={category} value={category} className="border-gray-800">
+                <AccordionTrigger className="text-xs uppercase tracking-[0.2em] text-gray-300 hover:text-white">
+                  {category}
+                  <span className="ml-2 text-[10px] bg-white/10 px-2 py-0.5 border border-gray-700">
+                    {categoryAttacks.length}
+                  </span>
+                </AccordionTrigger>
+                <AccordionContent>
+                  <div className="space-y-2 pt-2">
+                    {categoryAttacks.map((attack) => (
+                      <div
+                        key={attack.id}
+                        className={`relative border p-3 cursor-pointer transition-colors ${
+                          selectedAttack?.id === attack.id 
+                            ? 'border-accent bg-white/10' 
+                            : 'border-gray-700 bg-black/20 hover:bg-white/5'
+                        }`}
+                        onClick={() => onSelectAttack(attack)}
+                        data-testid={`attack-${attack.id}`}
+                      >
+                        {selectedAttack?.id === attack.id && <Brackets />}
+                        <div className="flex items-start gap-2">
+                          <span className={`${methodColors[attack.method]} px-2 py-0.5 text-white text-[10px] font-mono shrink-0`}>
+                            {attack.method}
+                          </span>
+                          <div className="flex-1 min-w-0">
+                            <h4 className="text-sm font-medium text-white mb-1">{attack.name}</h4>
+                            <p className="text-xs text-gray-400 line-clamp-2 mb-1">
+                              {attack.description}
+                            </p>
+                            <p className="text-[11px] font-mono text-gray-500 truncate">
+                              {attack.endpoint}
+                            </p>
                           </div>
-                          <p className="text-xs text-muted-foreground line-clamp-2">
-                            {attack.description}
-                          </p>
-                          <p className="text-xs font-mono text-muted-foreground mt-2 truncate">
-                            {attack.endpoint}
-                          </p>
                         </div>
                       </div>
-                    </Card>
-                  ))}
-                </div>
-              </AccordionContent>
-            </AccordionItem>
-          );
-        })}
-      </Accordion>
-    </ScrollArea>
+                    ))}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            );
+          })}
+        </Accordion>
+      </ScrollArea>
+    </div>
   );
 }

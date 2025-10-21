@@ -1,4 +1,4 @@
-import { Card, CardContent } from '@/components/ui/card';
+import Brackets from './ui/brackets';
 import { TrendingUp, TrendingDown } from 'lucide-react';
 
 interface MetricCardProps {
@@ -7,46 +7,35 @@ interface MetricCardProps {
   trend?: string;
   color?: 'blue' | 'green' | 'amber' | 'red' | 'neutral';
   subtitle?: string;
+  icon?: React.ReactNode;
 }
 
-const colorClasses = {
-  blue: 'text-cyber-blue',
-  green: 'text-cyber-green',
-  amber: 'text-cyber-amber',
-  red: 'text-cyber-red',
-  neutral: 'text-foreground',
-};
-
-export default function MetricCard({ label, value, trend, color = 'neutral', subtitle }: MetricCardProps) {
+export default function MetricCard({ label, value, trend, subtitle, icon }: MetricCardProps) {
   const isPositiveTrend = trend?.startsWith('+');
   
   return (
-    <Card className="hover-elevate">
-      <CardContent className="p-6">
-        <div className="space-y-2">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground font-medium">
-            {label}
-          </p>
-          <div className="flex items-end justify-between gap-2">
-            <div className={`text-4xl font-bold font-display ${colorClasses[color]}`}>
-              {value}
-            </div>
-            {trend && (
-              <div className={`flex items-center gap-1 text-sm font-medium ${isPositiveTrend ? 'text-cyber-green' : 'text-cyber-red'}`}>
-                {isPositiveTrend ? (
-                  <TrendingUp className="h-4 w-4" />
-                ) : (
-                  <TrendingDown className="h-4 w-4" />
-                )}
-                <span>{trend}</span>
-              </div>
-            )}
-          </div>
+    <div className="relative border border-gray-700 bg-black/40 p-4 backdrop-blur-sm transition-colors hover:bg-white/5" data-testid={`metric-${label.toLowerCase().replace(/\s+/g, '-')}`}>
+      <Brackets />
+      <div className="flex items-start justify-between">
+        <div className="flex-1">
+          <p className="uppercase text-[11px] tracking-[0.3em] text-gray-400 mb-2">{label}</p>
+          <p className="text-2xl font-bold text-white font-mono">{value}</p>
           {subtitle && (
-            <p className="text-xs text-muted-foreground">{subtitle}</p>
+            <p className="text-xs text-gray-500 mt-1">{subtitle}</p>
           )}
         </div>
-      </CardContent>
-    </Card>
+        {icon && (
+          <div className="text-accent ml-2">
+            {icon}
+          </div>
+        )}
+      </div>
+      {trend && (
+        <div className={`flex items-center gap-1 mt-2 text-xs ${isPositiveTrend ? 'text-accent' : 'text-gray-400'}`}>
+          {isPositiveTrend ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
+          <span className="font-mono">{trend}</span>
+        </div>
+      )}
+    </div>
   );
 }
