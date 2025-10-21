@@ -45,7 +45,7 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
     <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
       <Brackets />
       <div className="border-b border-gray-800 px-4 py-3 bg-black/60 flex items-center justify-between">
-        <p className="text-xs uppercase tracking-[0.3em] text-gray-400">Request Configuration</p>
+        <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400">Request Configuration</p>
         <button 
           onClick={handleExecute}
           className="relative border border-gray-700 bg-black/40 px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white hover:bg-white/10 transition-colors flex items-center gap-2"
@@ -84,28 +84,28 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
           <TabsList className="grid w-full grid-cols-3 bg-black/60 border border-gray-800">
             <TabsTrigger 
               value="headers" 
-              className="text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
               data-testid="tab-headers"
             >
               Headers
             </TabsTrigger>
             <TabsTrigger 
               value="body" 
-              className="text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
               data-testid="tab-body"
             >
               Body
             </TabsTrigger>
             <TabsTrigger 
               value="auth" 
-              className="text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] data-[state=active]:bg-white/10"
               data-testid="tab-auth"
             >
               Auth
             </TabsTrigger>
           </TabsList>
           <TabsContent value="headers" className="space-y-2 mt-3">
-            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Request Headers (JSON)</label>
+            <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-gray-500">Request Headers (JSON)</label>
             <Textarea 
               value={headers}
               onChange={(e) => setHeaders(e.target.value)}
@@ -115,7 +115,7 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
             />
           </TabsContent>
           <TabsContent value="body" className="space-y-2 mt-3">
-            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Request Body (JSON)</label>
+            <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-gray-500">Request Body (JSON)</label>
             <Textarea 
               value={body}
               onChange={(e) => setBody(e.target.value)}
@@ -125,7 +125,7 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
             />
           </TabsContent>
           <TabsContent value="auth" className="space-y-2 mt-3">
-            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Authorization</label>
+            <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-gray-500">Authorization</label>
             <Input 
               placeholder="Bearer token or API key"
               className="font-mono text-xs bg-black/60 border-gray-700 text-gray-300"

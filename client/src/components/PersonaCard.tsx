@@ -31,12 +31,12 @@ export default function PersonaCard({ persona, onExecute }: PersonaCardProps) {
         </span>
       </div>
       
-      <h3 className="text-base font-bold text-white uppercase tracking-wide mb-2">{persona.name}</h3>
+      <h3 className="text-base font-bold font-mono text-white uppercase tracking-wide mb-2">{persona.name}</h3>
       
       <p className="text-xs text-gray-400 mb-4 flex-1">{persona.description}</p>
       
       <div className="space-y-2 mb-4">
-        <p className="text-[10px] uppercase tracking-[0.3em] text-gray-500">Pace</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gray-500">Pace</p>
         <p className="text-xs font-mono text-gray-300">{persona.pace}</p>
       </div>
       

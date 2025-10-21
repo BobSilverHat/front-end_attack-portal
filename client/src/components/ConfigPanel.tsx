@@ -33,14 +33,14 @@ export default function ConfigPanel() {
       </DialogTrigger>
       <DialogContent className="bg-black/95 border-gray-700 text-white backdrop-blur-sm">
         <DialogHeader>
-          <DialogTitle className="text-white uppercase tracking-wide">Configuration</DialogTitle>
+          <DialogTitle className="font-mono text-white uppercase tracking-wide">Configuration</DialogTitle>
           <DialogDescription className="text-gray-400 text-xs">
             Configure the orchestrator backend URL for attack execution
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <label className="text-[10px] uppercase tracking-[0.3em] text-gray-400">
+            <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-gray-400">
               Orchestrator Base URL
             </label>
             <Input

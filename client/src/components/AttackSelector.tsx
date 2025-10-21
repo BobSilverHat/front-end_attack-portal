@@ -35,7 +35,7 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
             
             return (
               <AccordionItem key={category} value={category} className="border-gray-800">
-                <AccordionTrigger className="text-xs uppercase tracking-[0.2em] text-gray-300 hover:text-white">
+                <AccordionTrigger className="font-mono text-xs uppercase tracking-[0.2em] text-gray-300 hover:text-white">
                   {category}
                   <span className="ml-2 text-[10px] bg-white/10 px-2 py-0.5 border border-gray-700">
                     {categoryAttacks.length}
@@ -60,7 +60,7 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
                             {attack.method}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <h4 className="text-sm font-medium text-white mb-1">{attack.name}</h4>
+                            <h4 className="font-mono text-sm font-medium text-white mb-1">{attack.name}</h4>
                             <p className="text-xs text-gray-400 line-clamp-2 mb-1">
                               {attack.description}
                             </p>
