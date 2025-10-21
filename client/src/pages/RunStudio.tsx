@@ -67,6 +67,7 @@ export default function RunStudio() {
 
   return (
     <div className="min-h-screen bg-background">
+      {/* Header */}
       <header className="sticky top-0 z-50 border-b border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
         <div className="flex h-16 items-center justify-between px-6">
           <div className="flex items-center gap-3">
@@ -88,28 +89,30 @@ export default function RunStudio() {
         </div>
       </header>
 
+      {/* Main Content */}
       <main className="container mx-auto px-6 py-8 max-w-screen-2xl">
+        {/* Metrics */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <MetricCard 
             label="Total Attacks" 
             value="1,520" 
             trend="+10%"
             color="blue"
-            subtitle="+150"
+            subtitle="Last 24h: +150"
           />
           <MetricCard 
             label="Blocked" 
             value="101" 
             trend="+8%"
             color="red"
-            subtitle="+8"
+            subtitle="Last 24h: +8"
           />
           <MetricCard 
             label="Suspicious" 
             value="326" 
             trend="+17%"
             color="amber"
-            subtitle="+48"
+            subtitle="Last 24h: +48"
           />
           <MetricCard 
             label="Security Score" 
@@ -119,6 +122,7 @@ export default function RunStudio() {
           />
         </div>
 
+        {/* Tabs */}
         <Tabs defaultValue="attacks" className="space-y-6">
           <TabsList className="grid w-full max-w-md grid-cols-2">
             <TabsTrigger value="attacks" data-testid="tab-attacks">
@@ -129,6 +133,7 @@ export default function RunStudio() {
             </TabsTrigger>
           </TabsList>
 
+          {/* Attacks Tab */}
           <TabsContent value="attacks" className="space-y-6">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               <div>
@@ -155,6 +160,7 @@ export default function RunStudio() {
             </div>
           </TabsContent>
 
+          {/* Personas Tab */}
           <TabsContent value="personas" className="space-y-6">
             <div>
               <h2 className="text-xl font-semibold mb-4">Pre-Configured Attack Personas</h2>
