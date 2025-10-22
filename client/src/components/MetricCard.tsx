@@ -14,7 +14,7 @@ export default function MetricCard({ label, value, trend, subtitle, icon }: Metr
   const isPositiveTrend = trend?.startsWith('+');
   
   return (
-    <div className="relative border border-gray-700 bg-black/40 p-4 backdrop-blur-sm transition-colors hover:bg-white/5" data-testid={`metric-${label.toLowerCase().replace(/\s+/g, '-')}`}>
+    <div className="relative glass-purple glass-glow glass-hover p-4 transition-all duration-300" data-testid={`metric-${label.toLowerCase().replace(/\s+/g, '-')}`}>
       <Brackets />
       <div className="flex items-start justify-between">
         <div className="flex-1">
@@ -25,13 +25,13 @@ export default function MetricCard({ label, value, trend, subtitle, icon }: Metr
           )}
         </div>
         {icon && (
-          <div className="text-accent ml-2">
+          <div className="text-accent-light ml-2">
             {icon}
           </div>
         )}
       </div>
       {trend && (
-        <div className={`flex items-center gap-1 mt-2 text-xs ${isPositiveTrend ? 'text-accent' : 'text-gray-400'}`}>
+        <div className={`flex items-center gap-1 mt-2 text-xs ${isPositiveTrend ? 'text-accent-light' : 'text-gray-400'}`}>
           {isPositiveTrend ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
           <span className="font-mono">{trend}</span>
         </div>

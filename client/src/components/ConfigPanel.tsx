@@ -24,14 +24,14 @@ export default function ConfigPanel() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <button 
-          className="relative border border-gray-700 bg-black/40 p-2 hover:bg-white/10 transition-colors"
+          className="relative glass glass-hover border-accent/20 p-2 transition-all duration-300 text-accent-light"
           data-testid="button-config"
         >
           <Brackets />
           <Settings className="h-5 w-5" />
         </button>
       </DialogTrigger>
-      <DialogContent className="bg-black/95 border-gray-700 text-white backdrop-blur-sm">
+      <DialogContent className="glass-heavy border-accent/20 text-white">
         <DialogHeader>
           <DialogTitle className="font-mono text-white uppercase tracking-wide">Configuration</DialogTitle>
           <DialogDescription className="text-gray-400 text-xs">
@@ -57,14 +57,14 @@ export default function ConfigPanel() {
           <div className="flex justify-end gap-2">
             <button
               onClick={() => setOpen(false)}
-              className="relative border border-gray-700 bg-black/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-gray-300 hover:bg-white/5 transition-colors"
+              className="relative glass glass-hover border-accent/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-gray-300 transition-all duration-300"
             >
               <Brackets />
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="relative border border-gray-700 bg-black/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white hover:bg-white/10 transition-colors"
+              className="relative glass-purple glass-hover border-accent/30 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white transition-all duration-300"
               data-testid="button-save-config"
             >
               <Brackets />

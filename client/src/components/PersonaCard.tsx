@@ -19,14 +19,14 @@ export default function PersonaCard({ persona, onExecute }: PersonaCardProps) {
   const Icon = iconMap[persona.icon as keyof typeof iconMap] || Bot;
   
   return (
-    <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm p-4 h-full flex flex-col" data-testid={`persona-${persona.id}`}>
+    <div className="relative glass-purple glass-glow p-4 h-full flex flex-col transition-all duration-300" data-testid={`persona-${persona.id}`}>
       <Brackets />
       
       <div className="flex items-start justify-between gap-3 mb-4">
-        <div className="p-2 border border-gray-700 bg-black/60" style={{ color: persona.color }}>
+        <div className="p-2 glass border-accent/20 text-accent-light">
           <Icon className="h-6 w-6" />
         </div>
-        <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400 bg-white/5 px-2 py-1 border border-gray-700">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400 glass px-2 py-1">
           {persona.attacks.length} attacks
         </span>
       </div>
@@ -41,7 +41,7 @@ export default function PersonaCard({ persona, onExecute }: PersonaCardProps) {
       </div>
       
       <button 
-        className="relative w-full border border-gray-700 bg-black/40 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+        className="relative w-full glass glass-hover border-accent/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white transition-all duration-300 flex items-center justify-center gap-2 hover:text-accent-light"
         onClick={() => onExecute(persona)}
         data-testid={`execute-persona-${persona.id}`}
       >
