@@ -48,7 +48,7 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
                         key={attack.id}
                         className={`relative p-3 cursor-pointer transition-all duration-300 ${
                           selectedAttack?.id === attack.id 
-                            ? 'glass-purple border border-accent/30 text-white' 
+                            ? 'glass-purple glass-glow border-2 border-accent' 
                             : 'glass glass-hover border border-accent/10'
                         }`}
                         onClick={() => onSelectAttack(attack)}
