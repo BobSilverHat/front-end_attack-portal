@@ -1,15 +1,66 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Link, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import RunStudio from "@/pages/RunStudio";
+import Analytics from "@/pages/Analytics";
 import NotFound from "@/pages/not-found";
+import Brackets from "@/components/ui/brackets";
+import { Shield, BarChart3, Play } from "lucide-react";
+
+function Navigation() {
+  const [location] = useLocation();
+  
+  return (
+    <header className="relative glass-purple glass-glow border-b border-accent/20">
+      <Brackets />
+      <div className="flex h-16 items-center justify-between px-6">
+        <div className="flex items-center gap-3">
+          <div className="p-2 glass border-accent/20 text-accent-light">
+            <Shield className="h-6 w-6" />
+          </div>
+          <div>
+            <h1 className="text-base font-bold font-mono uppercase tracking-wide text-white">SALT SECURITY</h1>
+            <p className="text-[10px] text-gray-400 uppercase tracking-[0.3em]">Red Team Attack Simulator</p>
+          </div>
+        </div>
+        
+        <nav className="flex items-center gap-2">
+          <Link href="/">
+            <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 ${
+              location === "/" 
+                ? "glass-purple border border-accent/30 text-white" 
+                : "glass glass-hover border border-accent/10 text-gray-300 hover:text-white"
+            }`} data-testid="nav-run-studio">
+              <Brackets />
+              <Play size={14} />
+              <span className="font-mono">Run Studio</span>
+            </a>
+          </Link>
+          
+          <Link href="/analytics">
+            <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 ${
+              location === "/analytics" 
+                ? "glass-purple border border-accent/30 text-white" 
+                : "glass glass-hover border border-accent/10 text-gray-300 hover:text-white"
+            }`} data-testid="nav-analytics">
+              <Brackets />
+              <BarChart3 size={14} />
+              <span className="font-mono">Analytics</span>
+            </a>
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={RunStudio} />
+      <Route path="/analytics" component={Analytics} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -19,8 +70,11 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <div className="min-h-screen bg-black">
+          <Navigation />
+          <Router />
+        </div>
         <Toaster />
-        <Router />
       </TooltipProvider>
     </QueryClientProvider>
   );

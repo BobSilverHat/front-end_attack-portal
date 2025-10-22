@@ -67,23 +67,14 @@ export default function RunStudio() {
   };
 
   return (
-    <div className="min-h-screen bg-black">
-      {/* Header */}
-      <header className="relative border-b border-gray-800 bg-black/60 backdrop-blur-sm">
-        <Brackets />
-        <div className="flex h-16 items-center justify-between px-6">
-          <div className="flex items-center gap-3">
-            <div className="p-2 border border-gray-700 bg-black/40">
-              <Shield className="h-6 w-6 text-accent" />
-            </div>
-            <div>
-              <h1 className="text-base font-bold font-mono uppercase tracking-wide text-white">SALT SECURITY</h1>
-              <p className="text-[10px] text-gray-400 uppercase tracking-[0.3em]">Red Team Attack Simulator</p>
-            </div>
-          </div>
+    <div className="flex-1">
+      {/* Page Header */}
+      <div className="border-b border-accent/10 px-6 py-4 glass">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-bold font-mono uppercase tracking-wide text-white">Attack Run Studio</h2>
           <div className="flex items-center gap-4">
             {isExecuting && (
-              <div className="flex items-center gap-2 text-xs text-accent uppercase tracking-[0.2em]">
+              <div className="flex items-center gap-2 text-xs text-accent-light uppercase tracking-[0.2em]">
                 <Activity className="h-4 w-4 animate-pulse" />
                 <span className="font-mono">Executing</span>
               </div>
@@ -91,7 +82,7 @@ export default function RunStudio() {
             <ConfigPanel />
           </div>
         </div>
-      </header>
+      </div>
 
       {/* Main Content */}
       <main className="px-6 py-6 max-w-screen-2xl mx-auto">
