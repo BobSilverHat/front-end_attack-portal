@@ -77,6 +77,14 @@ h1, h2, h3, h4, h5, h6 {
     color: #5B21B6;
   }
   
+  .bg-accent-soft {
+    background-color: #C4B5FD;
+  }
+  
+  .text-accent-soft {
+    color: #C4B5FD;
+  }
+  
   /* Glassmorphism utilities */
   .glass {
     background: var(--glass-bg);
