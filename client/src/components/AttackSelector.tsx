@@ -15,18 +15,18 @@ interface AttackSelectorProps {
 }
 
 const methodColors = {
-  GET: 'bg-blue-600',
-  POST: 'bg-green-600',
-  PUT: 'bg-amber-600',
+  GET: 'bg-accent',
+  POST: 'bg-accent-light',
+  PUT: 'bg-accent-dark',
   DELETE: 'bg-red-600',
-  PATCH: 'bg-purple-600',
+  PATCH: 'bg-accent-soft',
 };
 
 export default function AttackSelector({ attacks, selectedAttack, onSelectAttack }: AttackSelectorProps) {
   const categories = Array.from(new Set(attacks.map(a => a.category)));
   
   return (
-    <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
+    <div className="relative glass-purple glass-glow">
       <Brackets />
       <ScrollArea className="h-[600px] p-4">
         <Accordion type="multiple" defaultValue={categories} className="w-full space-y-2">
@@ -34,10 +34,10 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
             const categoryAttacks = attacks.filter(a => a.category === category);
             
             return (
-              <AccordionItem key={category} value={category} className="border-gray-800">
-                <AccordionTrigger className="font-mono text-xs uppercase tracking-[0.2em] text-gray-300 hover:text-white">
+              <AccordionItem key={category} value={category} className="border-accent/10">
+                <AccordionTrigger className="font-mono text-xs uppercase tracking-[0.2em] text-gray-300 hover:text-accent-light">
                   {category}
-                  <span className="ml-2 text-[10px] bg-white/10 px-2 py-0.5 border border-gray-700">
+                  <span className="ml-2 text-[10px] glass px-2 py-0.5">
                     {categoryAttacks.length}
                   </span>
                 </AccordionTrigger>
@@ -46,10 +46,10 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
                     {categoryAttacks.map((attack) => (
                       <div
                         key={attack.id}
-                        className={`relative border p-3 cursor-pointer transition-colors ${
+                        className={`relative p-3 cursor-pointer transition-all duration-300 ${
                           selectedAttack?.id === attack.id 
-                            ? 'border-accent bg-white/10' 
-                            : 'border-gray-700 bg-black/20 hover:bg-white/5'
+                            ? 'glass-purple border border-accent/30 text-white' 
+                            : 'glass glass-hover border border-accent/10'
                         }`}
                         onClick={() => onSelectAttack(attack)}
                         data-testid={`attack-${attack.id}`}

@@ -9,7 +9,7 @@ interface ExecutionDisplayProps {
 }
 
 const statusConfig = {
-  running: { color: 'text-blue-500', icon: Activity, label: 'Running' },
+  running: { color: 'text-accent-light', icon: Activity, label: 'Running' },
   success: { color: 'text-green-500', icon: CheckCircle, label: 'Success' },
   error: { color: 'text-red-500', icon: XCircle, label: 'Error' },
   blocked: { color: 'text-accent', icon: Shield, label: 'Blocked' },
@@ -18,7 +18,7 @@ const statusConfig = {
 export default function ExecutionDisplay({ result }: ExecutionDisplayProps) {
   if (!result) {
     return (
-      <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm p-12">
+      <div className="relative glass-purple glass-glow p-12">
         <Brackets />
         <div className="text-center text-gray-400">
           <Activity className="h-12 w-12 mx-auto mb-4 opacity-30" />
@@ -31,9 +31,9 @@ export default function ExecutionDisplay({ result }: ExecutionDisplayProps) {
   const StatusIcon = statusConfig[result.status].icon;
 
   return (
-    <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
+    <div className="relative glass-purple glass-glow">
       <Brackets />
-      <div className="border-b border-gray-800 px-4 py-3 bg-black/60 flex items-center justify-between flex-wrap gap-3">
+      <div className="glass border-b border-accent/10 px-4 py-3 flex items-center justify-between flex-wrap gap-3">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400">Execution Results</p>
         <div className="flex items-center gap-3">
           <div className={`flex items-center gap-2 ${statusConfig[result.status].color}`}>
@@ -41,7 +41,7 @@ export default function ExecutionDisplay({ result }: ExecutionDisplayProps) {
             <span className="font-mono text-xs uppercase tracking-[0.2em]">{statusConfig[result.status].label}</span>
           </div>
           {result.duration && (
-            <div className="flex items-center gap-1.5 text-xs text-gray-400 border border-gray-700 px-2 py-0.5 bg-black/40">
+            <div className="flex items-center gap-1.5 text-xs text-gray-400 glass px-2 py-0.5">
               <Clock className="h-3 w-3" />
               <span className="font-mono">{result.duration}ms</span>
             </div>

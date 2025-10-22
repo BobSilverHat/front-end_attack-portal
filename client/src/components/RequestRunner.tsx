@@ -31,7 +31,7 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
 
   if (!attack) {
     return (
-      <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm p-12">
+      <div className="relative glass-purple glass-glow p-12">
         <Brackets />
         <div className="text-center text-gray-400">
           <Settings className="h-12 w-12 mx-auto mb-4 opacity-30" />
@@ -42,13 +42,13 @@ export default function RequestRunner({ attack, onExecute }: RequestRunnerProps)
   }
 
   return (
-    <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
+    <div className="relative glass-purple glass-glow">
       <Brackets />
-      <div className="border-b border-gray-800 px-4 py-3 bg-black/60 flex items-center justify-between">
+      <div className="glass border-b border-accent/10 px-4 py-3 flex items-center justify-between">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400">Request Configuration</p>
         <button 
           onClick={handleExecute}
-          className="relative border border-gray-700 bg-black/40 px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white hover:bg-white/10 transition-colors flex items-center gap-2"
+          className="relative glass glass-hover border-accent/20 px-3 py-1.5 text-[11px] uppercase tracking-[0.2em] text-white transition-all duration-300 flex items-center gap-2 hover:text-accent-light"
           data-testid="button-execute-attack"
         >
           <Brackets />
