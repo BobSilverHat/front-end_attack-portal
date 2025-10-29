@@ -58,6 +58,19 @@ h1, h2, h3, h4, h5, h6 {
   --chart-tooltip-border: rgba(124, 58, 237, 0.3);
   --chart-tooltip-label: #9ca3af;
   
+  /* Text on colored backgrounds */
+  --text-on-signal: #ffffff;
+  
+  /* Status/Signal colors for dark mode */
+  --color-success: #10b981;
+  --color-success-bg: rgba(16, 185, 129, 0.15);
+  --color-error: #ef4444;
+  --color-error-bg: rgba(239, 68, 68, 0.15);
+  --color-warning: #f59e0b;
+  --color-warning-bg: rgba(245, 158, 11, 0.15);
+  --color-info: #3b82f6;
+  --color-info-bg: rgba(59, 130, 246, 0.15);
+  
   /* Glass effects for dark mode */
   --glass-bg: rgba(255, 255, 255, 0.03);
   --glass-bg-hover: rgba(255, 255, 255, 0.06);
@@ -97,6 +110,19 @@ h1, h2, h3, h4, h5, h6 {
   --chart-tooltip-border: rgba(124, 58, 237, 0.3);
   --chart-tooltip-label: #6b7280;
   
+  /* Text on colored backgrounds */
+  --text-on-signal: #ffffff;
+  
+  /* Status/Signal colors for light mode */
+  --color-success: #059669;
+  --color-success-bg: rgba(5, 150, 105, 0.1);
+  --color-error: #dc2626;
+  --color-error-bg: rgba(220, 38, 38, 0.1);
+  --color-warning: #d97706;
+  --color-warning-bg: rgba(217, 119, 6, 0.1);
+  --color-info: #2563eb;
+  --color-info-bg: rgba(37, 99, 235, 0.1);
+  
   /* Glass effects for light mode */
   --glass-bg: rgba(255, 255, 255, 0.6);
   --glass-bg-hover: rgba(255, 255, 255, 0.8);
@@ -120,35 +146,89 @@ h1, h2, h3, h4, h5, h6 {
 @layer utilities {
   /* Purple accent colors */
   .text-accent {
-    color: #7C3AED;
+    color: var(--color-accent);
   }
   
   .bg-accent {
-    background-color: #7C3AED;
+    background-color: var(--color-accent);
   }
   
   .border-accent {
-    border-color: #7C3AED;
+    border-color: var(--color-accent);
   }
   
   .text-accent-light {
-    color: #A78BFA;
+    color: var(--color-accent-light);
   }
   
   .bg-accent-light {
-    background-color: #A78BFA;
+    background-color: var(--color-accent-light);
   }
   
   .text-accent-dark {
-    color: #5B21B6;
+    color: var(--color-accent-dark);
   }
   
   .bg-accent-soft {
-    background-color: #C4B5FD;
+    background-color: var(--color-accent-soft);
   }
   
   .text-accent-soft {
-    color: #C4B5FD;
+    color: var(--color-accent-soft);
+  }
+  
+  /* Status/Signal color utilities - theme-aware */
+  .text-success {
+    color: var(--color-success);
+  }
+  
+  .bg-success {
+    background-color: var(--color-success-bg);
+  }
+  
+  .border-success {
+    border-color: var(--color-success);
+  }
+  
+  .text-error {
+    color: var(--color-error);
+  }
+  
+  .bg-error {
+    background-color: var(--color-error-bg);
+  }
+  
+  .border-error {
+    border-color: var(--color-error);
+  }
+  
+  .text-warning {
+    color: var(--color-warning);
+  }
+  
+  .bg-warning {
+    background-color: var(--color-warning-bg);
+  }
+  
+  .border-warning {
+    border-color: var(--color-warning);
+  }
+  
+  .text-info {
+    color: var(--color-info);
+  }
+  
+  .bg-info {
+    background-color: var(--color-info-bg);
+  }
+  
+  .border-info {
+    border-color: var(--color-info);
+  }
+  
+  /* High-contrast text for colored backgrounds */
+  .text-on-signal {
+    color: var(--text-on-signal);
   }
   
   /* Glassmorphism utilities - theme-aware */

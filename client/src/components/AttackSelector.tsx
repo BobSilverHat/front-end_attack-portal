@@ -15,10 +15,10 @@ interface AttackSelectorProps {
 }
 
 const methodColors = {
-  GET: 'bg-accent',
-  POST: 'bg-accent-light',
-  PUT: 'bg-accent-dark',
-  DELETE: 'bg-red-600',
+  GET: 'bg-info',
+  POST: 'bg-accent',
+  PUT: 'bg-warning',
+  DELETE: 'bg-error',
   PATCH: 'bg-accent-soft',
 };
 
@@ -56,7 +56,7 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
                       >
                         {selectedAttack?.id === attack.id && <Brackets />}
                         <div className="flex items-start gap-2">
-                          <span className={`${methodColors[attack.method]} px-2 py-0.5 text-white text-[10px] font-mono shrink-0`}>
+                          <span className={`${methodColors[attack.method]} px-2 py-0.5 text-on-signal text-[10px] font-mono shrink-0`}>
                             {attack.method}
                           </span>
                           <div className="flex-1 min-w-0">

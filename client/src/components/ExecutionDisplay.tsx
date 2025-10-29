@@ -10,8 +10,8 @@ interface ExecutionDisplayProps {
 
 const statusConfig = {
   running: { color: 'text-accent-light', icon: Activity, label: 'Running' },
-  success: { color: 'text-green-500', icon: CheckCircle, label: 'Success' },
-  error: { color: 'text-red-500', icon: XCircle, label: 'Error' },
+  success: { color: 'text-success', icon: CheckCircle, label: 'Success' },
+  error: { color: 'text-error', icon: XCircle, label: 'Error' },
   blocked: { color: 'text-accent', icon: Shield, label: 'Blocked' },
 };
 
@@ -78,7 +78,7 @@ export default function ExecutionDisplay({ result }: ExecutionDisplayProps) {
           </TabsList>
           <TabsContent value="request" className="space-y-3 mt-3">
             <div className="flex items-center gap-2">
-              <span className="bg-accent px-2 py-0.5 text-white font-mono text-[10px]">
+              <span className="bg-accent px-2 py-0.5 text-on-signal font-mono text-[10px]">
                 {result.request.method}
               </span>
               <span className="font-mono text-xs text-secondary truncate flex-1">
@@ -113,8 +113,8 @@ export default function ExecutionDisplay({ result }: ExecutionDisplayProps) {
                   <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted mb-2">Status</p>
                   <span className={`px-2 py-1 text-xs font-mono border ${
                     result.response.status >= 400 
-                      ? 'border-red-600 bg-red-600/20 text-red-400' 
-                      : 'border-green-600 bg-green-600/20 text-green-400'
+                      ? 'border-error bg-error text-error' 
+                      : 'border-success bg-success text-success'
                   }`}>
                     {result.response.status}
                   </span>
