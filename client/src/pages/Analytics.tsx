@@ -13,6 +13,7 @@ import {
 import { ChevronDown, Activity, TrendingUp, TrendingDown, Clock } from 'lucide-react';
 import Brackets from '@/components/ui/brackets';
 import MetricCard from '@/components/MetricCard';
+import { getChartStyles, getTooltipStyle, getLabelStyle } from '@/components/ChartStyles';
 
 type TimeInterval = '1h' | '6h' | '24h' | '7d' | '30d';
 
@@ -83,7 +84,7 @@ function ChartCard({ title, children, height = 'h-80' }: ChartCardProps) {
     <div className={`relative glass-purple glass-glow ${height} flex flex-col transition-all duration-300`}>
       <Brackets />
       <div className="glass border-b border-accent/10 px-4 py-3 flex-shrink-0">
-        <p className="uppercase text-[10px] tracking-[0.35em] text-gray-400 font-mono">{title}</p>
+        <p className="uppercase text-[10px] tracking-[0.35em] text-tertiary font-mono">{title}</p>
       </div>
       <div className="flex-1 p-4 min-h-0">{children}</div>
     </div>
@@ -98,6 +99,11 @@ export default function Analytics() {
   const responseTimeData = useMemo(() => generateResponseTimeDistribution(), []);
   const topEndpointsData = useMemo(() => generateTopEndpoints(), []);
   const methodData = useMemo(() => generateMethodData(), []);
+  
+  // Get theme-aware chart styles
+  const chartStyles = getChartStyles();
+  const tooltipStyle = getTooltipStyle();
+  const labelStyle = getLabelStyle();
 
   return (
     <div className="min-h-screen bg-primary text-primary p-6">
@@ -111,7 +117,7 @@ export default function Analytics() {
         <div className="relative">
           <button
             onClick={() => setIsIntervalOpen(!isIntervalOpen)}
-            className="relative h-9 w-[180px] glass glass-hover border-accent/20 px-3 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-gray-300 transition-all duration-300"
+            className="relative h-9 w-[180px] glass glass-hover border-accent/20 px-3 flex items-center justify-between text-xs uppercase tracking-[0.2em] text-secondary transition-all duration-300"
             data-testid="button-time-interval"
           >
             <Brackets />
@@ -135,8 +141,8 @@ export default function Analytics() {
                     }}
                     className={`w-full px-3 py-2 text-left text-xs uppercase tracking-[0.2em] transition-all duration-300 font-mono ${
                       timeInterval === interval
-                        ? 'glass-purple text-white'
-                        : 'text-gray-400 hover:glass hover:text-gray-300'
+                        ? 'glass-purple text-primary'
+                        : 'text-tertiary hover:glass hover:text-secondary'
                     }`}
                     data-testid={`interval-${interval}`}
                   >
@@ -193,23 +199,16 @@ export default function Analytics() {
                   <stop offset="95%" stopColor="#C4B5FD" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+              <CartesianGrid strokeDasharray="3 3" stroke={chartStyles.grid} />
               <XAxis
                 dataKey="time"
-                stroke="#6b7280"
+                stroke={chartStyles.axis}
                 style={{ fontSize: '11px', fontFamily: 'monospace' }}
               />
-              <YAxis stroke="#6b7280" style={{ fontSize: '11px', fontFamily: 'monospace' }} />
+              <YAxis stroke={chartStyles.axis} style={{ fontSize: '11px', fontFamily: 'monospace' }} />
               <Tooltip
-                contentStyle={{
-                  background: 'rgba(0, 0, 0, 0.9)',
-                  border: '1px solid rgba(124, 58, 237, 0.3)',
-                  borderRadius: '0',
-                  fontFamily: 'monospace',
-                  fontSize: '12px',
-                  backdropFilter: 'blur(10px)',
-                }}
-                labelStyle={{ color: '#9ca3af' }}
+                contentStyle={tooltipStyle}
+                labelStyle={labelStyle}
               />
               <Area
                 type="monotone"
@@ -234,26 +233,19 @@ export default function Analytics() {
           <ChartCard title="Response Time Distribution" height="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={responseTimeData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartStyles.grid} />
                 <XAxis
                   dataKey="range"
-                  stroke="#6b7280"
+                  stroke={chartStyles.axis}
                   style={{ fontSize: '11px', fontFamily: 'monospace' }}
                   angle={-45}
                   textAnchor="end"
                   height={80}
                 />
-                <YAxis stroke="#6b7280" style={{ fontSize: '11px', fontFamily: 'monospace' }} />
+                <YAxis stroke={chartStyles.axis} style={{ fontSize: '11px', fontFamily: 'monospace' }} />
                 <Tooltip
-                  contentStyle={{
-                    background: 'rgba(0, 0, 0, 0.9)',
-                    border: '1px solid rgba(124, 58, 237, 0.3)',
-                    borderRadius: '0',
-                    fontFamily: 'monospace',
-                    fontSize: '12px',
-                    backdropFilter: 'blur(10px)',
-                  }}
-                  labelStyle={{ color: '#9ca3af' }}
+                  contentStyle={tooltipStyle}
+                  labelStyle={labelStyle}
                 />
                 <Bar dataKey="count" fill="#7C3AED" />
               </BarChart>
@@ -263,28 +255,21 @@ export default function Analytics() {
           <ChartCard title="Top Endpoints by Volume" height="h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={topEndpointsData} layout="horizontal">
-                <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+                <CartesianGrid strokeDasharray="3 3" stroke={chartStyles.grid} />
                 <XAxis
                   type="number"
-                  stroke="#6b7280"
+                  stroke={chartStyles.axis}
                   style={{ fontSize: '11px', fontFamily: 'monospace' }}
                 />
                 <YAxis
                   type="category"
                   dataKey="endpoint"
-                  stroke="#6b7280"
+                  stroke={chartStyles.axis}
                   style={{ fontSize: '10px', fontFamily: 'monospace' }}
                   width={120}
                 />
                 <Tooltip
-                  contentStyle={{
-                    background: 'rgba(0, 0, 0, 0.9)',
-                    border: '1px solid rgba(124, 58, 237, 0.3)',
-                    borderRadius: '0',
-                    fontFamily: 'monospace',
-                    fontSize: '12px',
-                    backdropFilter: 'blur(10px)',
-                  }}
+                  contentStyle={tooltipStyle}
                 />
                 <Bar dataKey="requests" fill="#A78BFA" />
               </BarChart>
@@ -296,22 +281,15 @@ export default function Analytics() {
         <ChartCard title="HTTP Request Methods" height="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={methodData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#1f2937" />
+              <CartesianGrid strokeDasharray="3 3" stroke={chartStyles.grid} />
               <XAxis
                 dataKey="method"
-                stroke="#6b7280"
+                stroke={chartStyles.axis}
                 style={{ fontSize: '11px', fontFamily: 'monospace' }}
               />
-              <YAxis stroke="#6b7280" style={{ fontSize: '11px', fontFamily: 'monospace' }} />
+              <YAxis stroke={chartStyles.axis} style={{ fontSize: '11px', fontFamily: 'monospace' }} />
               <Tooltip
-                contentStyle={{
-                  background: 'rgba(0, 0, 0, 0.9)',
-                  border: '1px solid rgba(124, 58, 237, 0.3)',
-                  borderRadius: '0',
-                  fontFamily: 'monospace',
-                  fontSize: '12px',
-                  backdropFilter: 'blur(10px)',
-                }}
+                contentStyle={tooltipStyle}
               />
               <Bar dataKey="count" fill="#7C3AED" />
             </BarChart>

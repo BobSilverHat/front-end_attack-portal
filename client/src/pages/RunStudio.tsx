@@ -115,21 +115,21 @@ export default function RunStudio() {
         </div>
 
         {/* Tabs */}
-        <div className="relative border border-gray-700 bg-black/40 backdrop-blur-sm">
+        <div className="relative border border-accent/10 glass backdrop-blur-sm">
           <Brackets />
           <Tabs defaultValue="attacks" className="w-full">
-            <div className="border-b border-gray-800 bg-black/60 px-4">
+            <div className="border-b border-accent/10 glass px-4">
               <TabsList className="bg-transparent border-0 h-12">
                 <TabsTrigger 
                   value="attacks" 
-                  className="font-mono text-xs uppercase tracking-[0.2em] data-[state=active]:text-accent data-[state=active]:border-b-2 data-[state=active]:border-accent rounded-none bg-transparent"
+                  className="font-mono text-xs uppercase tracking-[0.2em] text-secondary data-[state=active]:text-accent data-[state=active]:border-b-2 data-[state=active]:border-accent rounded-none bg-transparent"
                   data-testid="tab-attacks"
                 >
                   Individual Attacks
                 </TabsTrigger>
                 <TabsTrigger 
                   value="personas" 
-                  className="font-mono text-xs uppercase tracking-[0.2em] data-[state=active]:text-accent data-[state=active]:border-b-2 data-[state=active]:border-accent rounded-none bg-transparent"
+                  className="font-mono text-xs uppercase tracking-[0.2em] text-secondary data-[state=active]:text-accent data-[state=active]:border-b-2 data-[state=active]:border-accent rounded-none bg-transparent"
                   data-testid="tab-personas"
                 >
                   Attack Personas
@@ -141,7 +141,7 @@ export default function RunStudio() {
             <TabsContent value="attacks" className="p-6 m-0">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Attack Library</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.3em] text-tertiary mb-4">Attack Library</p>
                   <AttackSelector 
                     attacks={attacks}
                     selectedAttack={selectedAttack}
@@ -150,14 +150,14 @@ export default function RunStudio() {
                 </div>
                 <div className="space-y-6">
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Request Configuration</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-tertiary mb-4">Request Configuration</p>
                     <RequestRunner 
                       attack={selectedAttack}
                       onExecute={handleExecuteAttack}
                     />
                   </div>
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Execution Results</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-tertiary mb-4">Execution Results</p>
                     <ExecutionDisplay result={executionResult} />
                   </div>
                 </div>
@@ -167,8 +167,8 @@ export default function RunStudio() {
             {/* Personas Tab */}
             <TabsContent value="personas" className="p-6 m-0">
               <div>
-                <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400 mb-2">Pre-Configured Attack Personas</p>
-                <p className="text-xs text-gray-500 mb-6 font-mono">
+                <p className="font-mono text-xs uppercase tracking-[0.3em] text-tertiary mb-2">Pre-Configured Attack Personas</p>
+                <p className="text-xs text-muted mb-6 font-mono">
                   Execute coordinated attack sequences simulating real-world threat actors
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
@@ -182,16 +182,16 @@ export default function RunStudio() {
                 </div>
               </div>
               {selectedAttack && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6 border-t border-gray-800">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-6 border-t border-accent/10">
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Current Attack</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-tertiary mb-4">Current Attack</p>
                     <RequestRunner 
                       attack={selectedAttack}
                       onExecute={handleExecuteAttack}
                     />
                   </div>
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-gray-400 mb-4">Execution Results</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.3em] text-tertiary mb-4">Execution Results</p>
                     <ExecutionDisplay result={executionResult} />
                   </div>
                 </div>
