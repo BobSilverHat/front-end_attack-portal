@@ -31,40 +31,40 @@ export default function ConfigPanel() {
           <Settings className="h-5 w-5" />
         </button>
       </DialogTrigger>
-      <DialogContent className="glass-heavy border-accent/20 text-white">
+      <DialogContent className="glass-heavy border-accent/20 text-primary">
         <DialogHeader>
-          <DialogTitle className="font-mono text-white uppercase tracking-wide">Configuration</DialogTitle>
-          <DialogDescription className="text-gray-400 text-xs">
+          <DialogTitle className="font-mono text-primary uppercase tracking-wide">Configuration</DialogTitle>
+          <DialogDescription className="text-secondary text-xs">
             Configure the orchestrator backend URL for attack execution
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-gray-400">
+            <label className="font-mono text-[10px] uppercase tracking-[0.3em] text-tertiary">
               Orchestrator Base URL
             </label>
             <Input
               value={orchestratorUrl}
               onChange={(e) => setOrchestratorUrl(e.target.value)}
               placeholder="http://localhost:3000"
-              className="font-mono text-sm bg-black/60 border-gray-700 text-gray-300"
+              className="font-mono text-sm glass border-accent/20 text-primary"
               data-testid="input-orchestrator-url"
             />
-            <p className="text-xs text-gray-500 font-mono">
+            <p className="text-xs text-muted font-mono">
               Base URL for POST /runs and GET /runs/:id endpoints
             </p>
           </div>
           <div className="flex justify-end gap-2">
             <button
               onClick={() => setOpen(false)}
-              className="relative glass glass-hover border-accent/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-gray-300 transition-all duration-300"
+              className="relative glass glass-hover border-accent/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-secondary transition-all duration-300"
             >
               <Brackets />
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="relative glass-purple glass-hover border-accent/30 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white transition-all duration-300"
+              className="relative glass-purple glass-hover border-accent/30 px-4 py-2 text-xs uppercase tracking-[0.2em] text-primary transition-all duration-300"
               data-testid="button-save-config"
             >
               <Brackets />

@@ -35,9 +35,9 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
             
             return (
               <AccordionItem key={category} value={category} className="border-accent/10">
-                <AccordionTrigger className="font-mono text-xs uppercase tracking-[0.2em] text-gray-300 hover:text-accent-light">
+                <AccordionTrigger className="font-mono text-xs uppercase tracking-[0.2em] text-secondary hover:text-accent-light">
                   {category}
-                  <span className="ml-2 text-[10px] glass px-2 py-0.5">
+                  <span className="ml-2 text-[10px] glass px-2 py-0.5 text-tertiary">
                     {categoryAttacks.length}
                   </span>
                 </AccordionTrigger>
@@ -60,11 +60,11 @@ export default function AttackSelector({ attacks, selectedAttack, onSelectAttack
                             {attack.method}
                           </span>
                           <div className="flex-1 min-w-0">
-                            <h4 className="font-mono text-sm font-medium text-white mb-1">{attack.name}</h4>
-                            <p className="text-xs text-gray-400 line-clamp-2 mb-1">
+                            <h4 className="font-mono text-sm font-medium text-primary mb-1">{attack.name}</h4>
+                            <p className="text-xs text-secondary line-clamp-2 mb-1">
                               {attack.description}
                             </p>
-                            <p className="text-[11px] font-mono text-gray-500 truncate">
+                            <p className="text-[11px] font-mono text-muted truncate">
                               {attack.endpoint}
                             </p>
                           </div>

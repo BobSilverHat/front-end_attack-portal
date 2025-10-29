@@ -26,22 +26,22 @@ export default function PersonaCard({ persona, onExecute }: PersonaCardProps) {
         <div className="p-2 glass border-accent/20 text-accent-light">
           <Icon className="h-6 w-6" />
         </div>
-        <span className="text-[10px] uppercase tracking-[0.2em] text-gray-400 glass px-2 py-1">
+        <span className="text-[10px] uppercase tracking-[0.2em] text-tertiary glass px-2 py-1">
           {persona.attacks.length} attacks
         </span>
       </div>
       
-      <h3 className="text-base font-bold font-mono text-white uppercase tracking-wide mb-2">{persona.name}</h3>
+      <h3 className="text-base font-bold font-mono text-primary uppercase tracking-wide mb-2">{persona.name}</h3>
       
-      <p className="text-xs text-gray-400 mb-4 flex-1">{persona.description}</p>
+      <p className="text-xs text-secondary mb-4 flex-1">{persona.description}</p>
       
       <div className="space-y-2 mb-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-gray-500">Pace</p>
-        <p className="text-xs font-mono text-gray-300">{persona.pace}</p>
+        <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-muted">Pace</p>
+        <p className="text-xs font-mono text-secondary">{persona.pace}</p>
       </div>
       
       <button 
-        className="relative w-full glass glass-hover border-accent/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-white transition-all duration-300 flex items-center justify-center gap-2 hover:text-accent-light"
+        className="relative w-full glass glass-hover border-accent/20 px-4 py-2 text-xs uppercase tracking-[0.2em] text-primary transition-all duration-300 flex items-center justify-center gap-2 hover:text-accent-light"
         onClick={() => onExecute(persona)}
         data-testid={`execute-persona-${persona.id}`}
       >

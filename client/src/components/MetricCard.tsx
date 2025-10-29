@@ -18,10 +18,10 @@ export default function MetricCard({ label, value, trend, subtitle, icon }: Metr
       <Brackets />
       <div className="flex items-start justify-between">
         <div className="flex-1">
-          <p className="font-mono uppercase text-[11px] tracking-[0.3em] text-gray-400 mb-2">{label}</p>
-          <p className="text-2xl font-bold text-white font-mono">{value}</p>
+          <p className="font-mono uppercase text-[11px] tracking-[0.3em] text-tertiary mb-2">{label}</p>
+          <p className="text-2xl font-bold text-primary font-mono">{value}</p>
           {subtitle && (
-            <p className="text-xs text-gray-500 mt-1">{subtitle}</p>
+            <p className="text-xs text-muted mt-1">{subtitle}</p>
           )}
         </div>
         {icon && (
@@ -31,7 +31,7 @@ export default function MetricCard({ label, value, trend, subtitle, icon }: Metr
         )}
       </div>
       {trend && (
-        <div className={`flex items-center gap-1 mt-2 text-xs ${isPositiveTrend ? 'text-accent-light' : 'text-gray-400'}`}>
+        <div className={`flex items-center gap-1 mt-2 text-xs ${isPositiveTrend ? 'text-accent-light' : 'text-tertiary'}`}>
           {isPositiveTrend ? <TrendingUp size={14} /> : <TrendingDown size={14} />}
           <span className="font-mono">{trend}</span>
         </div>
