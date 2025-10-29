@@ -3,10 +3,12 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { ThemeProvider } from "@/components/ThemeProvider";
 import RunStudio from "@/pages/RunStudio";
 import Analytics from "@/pages/Analytics";
 import NotFound from "@/pages/not-found";
 import Brackets from "@/components/ui/brackets";
+import ThemeToggle from "@/components/ThemeToggle";
 import { Shield, BarChart3, Play } from "lucide-react";
 
 function Navigation() {
@@ -21,36 +23,40 @@ function Navigation() {
             <Shield className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-base font-bold font-mono uppercase tracking-wide text-white">SALT SECURITY</h1>
-            <p className="text-[10px] text-gray-400 uppercase tracking-[0.3em]">Red Team Attack Simulator</p>
+            <h1 className="text-base font-bold font-mono uppercase tracking-wide text-primary">SALT SECURITY</h1>
+            <p className="text-[10px] text-muted uppercase tracking-[0.3em]">Red Team Attack Simulator</p>
           </div>
         </div>
         
-        <nav className="flex items-center gap-2">
-          <Link href="/">
-            <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 ${
-              location === "/" 
-                ? "glass-purple border border-accent/30 text-white" 
-                : "glass glass-hover border border-accent/10 text-gray-300 hover:text-white"
-            }`} data-testid="nav-run-studio">
-              <Brackets />
-              <Play size={14} />
-              <span className="font-mono">Run Studio</span>
-            </a>
-          </Link>
+        <div className="flex items-center gap-2">
+          <nav className="flex items-center gap-2">
+            <Link href="/">
+              <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 font-mono ${
+                location === "/" 
+                  ? "glass-purple border border-accent/30 text-primary" 
+                  : "glass glass-hover border border-accent/10 text-secondary hover:text-primary"
+              }`} data-testid="nav-run-studio">
+                <Brackets />
+                <Play size={14} />
+                <span>Run Studio</span>
+              </a>
+            </Link>
+            
+            <Link href="/analytics">
+              <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 font-mono ${
+                location === "/analytics" 
+                  ? "glass-purple border border-accent/30 text-primary" 
+                  : "glass glass-hover border border-accent/10 text-secondary hover:text-primary"
+              }`} data-testid="nav-analytics">
+                <Brackets />
+                <BarChart3 size={14} />
+                <span>Analytics</span>
+              </a>
+            </Link>
+          </nav>
           
-          <Link href="/analytics">
-            <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 ${
-              location === "/analytics" 
-                ? "glass-purple border border-accent/30 text-white" 
-                : "glass glass-hover border border-accent/10 text-gray-300 hover:text-white"
-            }`} data-testid="nav-analytics">
-              <Brackets />
-              <BarChart3 size={14} />
-              <span className="font-mono">Analytics</span>
-            </a>
-          </Link>
-        </nav>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );
@@ -69,13 +75,15 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <div className="min-h-screen bg-black">
-          <Navigation />
-          <Router />
-        </div>
-        <Toaster />
-      </TooltipProvider>
+      <ThemeProvider>
+        <TooltipProvider>
+          <div className="min-h-screen bg-primary">
+            <Navigation />
+            <Router />
+          </div>
+          <Toaster />
+        </TooltipProvider>
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

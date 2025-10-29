@@ -100,10 +100,10 @@ export default function Analytics() {
   const methodData = useMemo(() => generateMethodData(), []);
 
   return (
-    <div className="min-h-screen bg-black text-white p-6">
+    <div className="min-h-screen bg-primary text-primary p-6">
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold font-mono uppercase tracking-wide">
+        <h1 className="text-2xl font-bold font-mono uppercase tracking-wide text-primary">
           API Security Analytics
         </h1>
         

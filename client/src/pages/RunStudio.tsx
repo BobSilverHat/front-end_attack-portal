@@ -71,7 +71,7 @@ export default function RunStudio() {
       {/* Page Header */}
       <div className="border-b border-accent/10 px-6 py-4 glass">
         <div className="flex items-center justify-between">
-          <h2 className="text-xl font-bold font-mono uppercase tracking-wide text-white">Attack Run Studio</h2>
+          <h2 className="text-xl font-bold font-mono uppercase tracking-wide text-primary">Attack Run Studio</h2>
           <div className="flex items-center gap-4">
             {isExecuting && (
               <div className="flex items-center gap-2 text-xs text-accent-light uppercase tracking-[0.2em]">
