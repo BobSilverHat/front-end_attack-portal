@@ -30,28 +30,24 @@ function Navigation() {
         
         <div className="flex items-center gap-2">
           <nav className="flex items-center gap-2">
-            <Link href="/">
-              <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 font-mono ${
-                location === "/" 
-                  ? "glass-purple border border-accent/30 text-primary" 
-                  : "glass glass-hover border border-accent/10 text-secondary hover:text-primary"
-              }`} data-testid="nav-run-studio">
-                <Brackets />
-                <Play size={14} />
-                <span>Run Studio</span>
-              </a>
+            <Link href="/" className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 font-mono ${
+              location === "/" 
+                ? "glass-purple border border-accent/30 text-primary" 
+                : "glass glass-hover border border-accent/10 text-secondary hover:text-primary"
+            }`} data-testid="nav-run-studio">
+              <Brackets />
+              <Play size={14} />
+              <span>Run Studio</span>
             </Link>
             
-            <Link href="/analytics">
-              <a className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 font-mono ${
-                location === "/analytics" 
-                  ? "glass-purple border border-accent/30 text-primary" 
-                  : "glass glass-hover border border-accent/10 text-secondary hover:text-primary"
-              }`} data-testid="nav-analytics">
-                <Brackets />
-                <BarChart3 size={14} />
-                <span>Analytics</span>
-              </a>
+            <Link href="/analytics" className={`relative px-4 py-2 text-xs uppercase tracking-[0.2em] transition-all duration-300 flex items-center gap-2 font-mono ${
+              location === "/analytics" 
+                ? "glass-purple border border-accent/30 text-primary" 
+                : "glass glass-hover border border-accent/10 text-secondary hover:text-primary"
+            }`} data-testid="nav-analytics">
+              <Brackets />
+              <BarChart3 size={14} />
+              <span>Analytics</span>
             </Link>
           </nav>
           
